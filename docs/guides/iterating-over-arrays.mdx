@@ -1,0 +1,49 @@
+---
+title: Iterating over arrays
+---
+
+Why does `colors[0]` give you the first color, while `ipairs(colors)` starts at `1`? Array access in roblox-ts uses zero-based indices. The Luau function `ipairs` returns one-based positions.
+
+## When you only need the value
+
+Use a `for...of` loop to read each color directly.
+
+```ts
+const colors = ["red", "green", "blue"];
+for (const color of colors) {
+	print(color);
+}
+```
+
+## When you need an array index
+
+Start at `0` and stop before `colors.size()`. The first iteration prints `0` and `red`.
+
+```ts
+const colors = ["red", "green", "blue"];
+for (let i = 0; i < colors.size(); i++) {
+	print(i, colors[i]);
+}
+```
+
+The compiler translates `colors[i]` to `colors[i + 1]` in Luau. You don't need to add one yourself.
+
+## When you use `ipairs`
+
+Each iteration gives you both the Luau position and the value. Use the value directly, or subtract one from the position if you need to look up the same item in a TypeScript array.
+
+```ts
+const colors = ["red", "green", "blue"];
+for (const [position, color] of ipairs(colors)) {
+	const index = position - 1;
+	print(position, color, colors[index]);
+}
+```
+
+| `position` | `color` | `index` | `colors[index]` |
+| --- | --- | --- | --- |
+| 1 | red | 0 | red |
+| 2 | green | 1 | green |
+| 3 | blue | 2 | blue |
+
+If you use `colors[position]` instead, the first lookup reads `colors[1]` (green) and the last lookup goes past the end of the array.
