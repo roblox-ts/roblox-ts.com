@@ -65,3 +65,27 @@ rojo serve
 ```
 
 You're all set up, go write some code :tada:
+
+## Understanding `tsconfig.json`
+
+If `rbxtsc` reports an invalid configuration, compare your `compilerOptions` with the [game template](https://github.com/roblox-ts/create-roblox-ts/blob/master/templates/game/tsconfig.json). You can keep your own directory layout.
+
+### Modules and types
+
+The [compiler checks](https://github.com/roblox-ts/roblox-ts/blob/master/src/Project/functions/validateCompilerOptions.ts) the following settings even if your editor accepts the configuration.
+
+| Option | Value | Why it matters |
+| --- | --- | --- |
+| `module` | `"commonjs"` | TypeScript checks imports and exports using CommonJS conventions. |
+| `moduleResolution` | `"Node"` | TypeScript looks up package declarations in `node_modules`. |
+| `moduleDetection` | `"force"` | Each source file has its own scope. Two scripts can declare the same local variable even when neither has imports or exports. |
+| `allowSyntheticDefaultImports` | `true` | You can use a default import for a package whose declarations use `export =`. |
+| `noLib` | `true` | TypeScript skips its standard JavaScript libraries so that the Roblox and compiler declarations can supply the globals. |
+| `strict` | `true` | TypeScript checks for mistakes such as using a possibly undefined value without checking it first. |
+| `typeRoots` | `["node_modules/@rbxts"]` | TypeScript looks here for the declarations that define Roblox globals such as `game`. |
+
+In a workspace with shared dependencies, include the path to the shared `node_modules/@rbxts` directory in `typeRoots`. If you also set `types`, use names relative to a type root. For example, the entry for `@rbxts/types` is `"types"`.
+
+### Source and output directories
+
+Set `rootDir` (or `rootDirs`) and `outDir` so the compiler knows how to map source files to output files. The game template uses `"rootDir": "src"` and `"outDir": "out"`, so scripts from `src/server` compile into `out/server`. If you change `outDir` to `build`, update the corresponding `$path` in [your Rojo project](./guides/syncing-with-rojo.mdx) to `build/server` and adjust the other compiled script paths too.
