@@ -20,6 +20,7 @@ const sidebars: SidebarsConfig = {
 				"guides/callbacks-vs-methods",
 				"guides/datatype-math",
 				"guides/indexing-children",
+				"guides/iterating-over-arrays",
 				"guides/lua-tuple",
 				"guides/roact-jsx",
 				"guides/using-existing-luau",
