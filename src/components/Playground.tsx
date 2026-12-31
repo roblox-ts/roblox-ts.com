@@ -238,6 +238,7 @@ export default () => {
 				allowSyntheticDefaultImports: true,
 				downlevelIteration: true,
 				module: monaco.typescript.ModuleKind.CommonJS,
+				moduleDetection: 3, // ts.ModuleDetectionKind.Force is not exported by Monaco
 				moduleResolution: monaco.typescript.ModuleResolutionKind.NodeJs,
 				noLib: true,
 				strict: true,
