@@ -27,7 +27,7 @@ addEventListener("message", (event: MessageEvent<PlaygroundEvent>) => {
 	if (event.data.type === "compile") {
 		let luaSource;
 		try {
-			luaSource = project.compileSource(event.data.source + "\n;export {};");
+			luaSource = project.compileSource(event.data.source);
 		} catch (e) {
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			luaSource = ((e as any).toString() as string)
