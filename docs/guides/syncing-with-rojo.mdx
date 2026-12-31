@@ -15,7 +15,7 @@ Rojo takes files from your local filesystem and will either:
 Rojo uses a `default.project.json` file to describe how files should be organized within a Roblox file.
 
 :::note Heads up!
-Your `default.project.json` file should have all `"$path"` fields relative to your `outDir` (which is the `"out"` folder by default).
+Rojo resolves `"$path"` values relative to the project file. For compiled scripts, point to the output folder (`out` by default). For example, use `out/server` for scripts compiled from `src/server`.
 :::
 
 The workflow should look like this:
@@ -60,49 +60,10 @@ rbxtsc --rojo other.project.json
 
 ## Customization
 
-Like any other Rojo project, you can organize a roblox-ts project however you'd like with a few restrictions:
-- The `include` folder and `node_modules` folder must be in a place that is visible to both the client and server
-- All `"$path"` fields should be relative to your `outDir` (which is the `"out"` folder by default)
+Use the [game template's `default.project.json`](https://github.com/roblox-ts/create-roblox-ts/blob/master/templates/game/default.project.json) as a starting point. You can change where your compiled scripts go in Roblox Studio. Keep the following in mind:
 
-By default, the `default.project.json` file should look something like this (truncated):
-```json
-{
-	"name": "roblox-ts-game",
-	"tree": {
-		"$className": "DataModel",
-		"ServerScriptService": {
-			"$className": "ServerScriptService",
-			"TS": {
-				"$path": "out/server" // server folder goes in ServerScriptService.TS
-			}
-		},
-		"ReplicatedStorage": {
-			"$className": "ReplicatedStorage",
-			// this _must_ stay the same (except for the name)
-			"rbxts_include": {
-				"$path": "include",
-				"node_modules": {
-					"$path": "node_modules/@rbxts"
-				}
-			},
-			"TS": {
-				"$path": "out/shared" // shared folder goes in ReplicatedStorage.TS
-			}
-		},
-		"StarterPlayer": {
-			"$className": "StarterPlayer",
-			"StarterPlayerScripts": {
-				"$className": "StarterPlayerScripts",
-				"TS": {
-					"$path": "out/client" // client folder goes in StarterPlayer.StarterPlayerScripts.TS
-				}
-			}
-		}
-	}
-}
-```
-
-[You can find the full version here.](https://github.com/roblox-ts/create-roblox-ts/blob/master/templates/game/default.project.json)
+- Keep `include` and your packages accessible to both the client and the server. The template puts them in `ReplicatedStorage`.
+- Preserve the package scope. In the template, `node_modules` is a folder with an `@rbxts` child that maps to `node_modules/@rbxts`. Mapping `node_modules` directly to that path would skip the `@rbxts` folder.
 
 ### Example
 
